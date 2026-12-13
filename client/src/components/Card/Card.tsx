@@ -33,7 +33,6 @@ const Card = ({
     hover:bg-black/40
     ${className ?? ""}
   `
-    console.log({ title, className })
     const content = (
         <>
             {title && (
@@ -65,11 +64,19 @@ const Card = ({
             </a>
         )
     }
+    if (onClick) {
+        return (
+            <button
+                type="button"
+                onClick={onClick}
+                className={`${baseClasses} w-full text-left cursor-pointer focus:outline-none focus-visible:border-white/60`}
+            >
+                {content}
+            </button>
+        )
+    }
     return (
-        <div
-            onClick={onClick}
-            className={`${baseClasses} ${onClick ? "cursor-pointer" : ""}`}
-        >
+        <div className={baseClasses}>
             {content}
         </div>
     )
