@@ -11,4 +11,5 @@ export interface CardItem {
 export interface CardGridProps {
     heading: string
     items: CardItem[]
+    onItemClick?: (item: CardItem) => void
 }
